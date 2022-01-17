@@ -1,4 +1,7 @@
-samplephp
-=========
+# Lab 2
 
-A do nothing PHP site to show that you properly configured a PHP site
+Andrea Herscovich
+
+300057058
+
+ahers063@uottawa.ca
