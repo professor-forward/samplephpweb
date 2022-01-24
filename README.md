@@ -1,4 +1,6 @@
-samplephp
+CSI3140 lab02
 =========
-
-A do nothing PHP site to show that you properly configured a PHP site
+# Student name and number:
+Wilson Huang 300139405
+# Description
+lab02 fork and pull requests
