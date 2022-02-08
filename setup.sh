@@ -1,7 +1,8 @@
 #!/bin/bash
 
-
 brew cask install java
+brew install phpunit
+brew install php7.4
 brew install php70-pdo-pgsql
 
 # To finish installing pdo_pgsql for PHP 7.0:
