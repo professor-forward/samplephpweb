@@ -93,7 +93,17 @@ You can seed your database with
 ./bin/db/create
 ```
 
-![Create the database](/docs/assets/create_db.png)
+The output should look similar to
+
+```
+DROP DATABASE
+CREATE DATABASE
+CREATE SEQUENCE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 1
+```
 
 You should then be able to access the DB using `psql`.
 
@@ -101,7 +111,20 @@ You should then be able to access the DB using `psql`.
 psql samplephp
 ```
 
-![Access db via psql](/docs/assets/access_db.png)
+And interact with it via SQL.
+
+```
+psql (13.3)
+Type "help" for help.
+
+samplephp=# \dt
+               List of relations
+ Schema |       Name        | Type  |  Owner
+--------+-------------------+-------+----------
+ public | actions           | table | aforward
+ public | schema_migrations | table | aforward
+(2 rows)
+```
 
 
 ## Running The Tests
@@ -143,3 +166,17 @@ You can also visit these other pages
 
 * http://localhost:4000/info.php
 * http://localhost:4000/actions.php
+
+The server should output something similar to
+
+```
+$ ./bin/server
+[Tue Feb 15 09:59:19 2022] PHP 7.4.20 Development Server (http://localhost:4000) started
+[Tue Feb 15 09:59:25 2022] [::1]:59849 Accepted
+[Tue Feb 15 09:59:25 2022] [::1]:59850 Accepted
+[Tue Feb 15 09:59:26 2022] [::1]:59849 [200]: GET /
+[Tue Feb 15 09:59:26 2022] [::1]:59849 Closing
+[Tue Feb 15 09:59:26 2022] [::1]:59851 Accepted
+[Tue Feb 15 09:59:36 2022] [::1]:59850 [200]: POST /
+[Tue Feb 15 09:59:36 2022] [::1]:59850 Closing
+```
