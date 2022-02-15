@@ -6,11 +6,6 @@ require_once('_config.php');
 $GLOBALS["viewables"]["head_title"] = "Homepage";
 $GLOBALS["viewables"]["route"] = "homepage";
 
-if (isset($_POST["myName"])) {
-    $name = $_POST["myName"];
-} else {
-    $name = null;
-}
-
+$name = $_POST["myName"] ?? null;
 $GLOBALS["viewables"]["h1"] = \Samplephp\Message::hello($name);
 require_view('layout/layout');
