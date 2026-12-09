@@ -20,4 +20,14 @@ class MessageTest extends TestCase
     {
         $this->assertEquals("Hello Andrew", Message::hello("Andrew"));
     }
+
+    public function testHelloBlankInput()
+    {
+        $this->assertEquals("Hello World", Message::hello("   "));
+    }
+
+    public function testHelloTrimsTheName()
+    {
+        $this->assertEquals("Hello Andrew", Message::hello("  Andrew "));
+    }
 }

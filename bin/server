@@ -2,4 +2,4 @@
 
 PORT=${PORT-4000}
 
-(cd public && php -S localhost:$PORT)
+php -S localhost:$PORT -t public

@@ -33,6 +33,12 @@ spl_autoload_register(function ($fullName) {
     }
 });
 
+// Escape anything you print into HTML. Never echo user input without it.
+function h($value)
+{
+  return htmlspecialchars((string) $value, ENT_QUOTES);
+}
+
 function l($lookup,$default = "")
 {
   $locals = g("locals",array());

@@ -1,182 +1,96 @@
-samplephp
-=========
+# samplephp
 
-A do nothing PHP site to show that you properly configured a PHP site
+A do-nothing PHP site. Its only job is to prove your PHP setup works: a page that says hello, a tiny JSON API, and a few unit tests.
 
+There's no database, on purpose. When you want one, [samplephppsqlapp](https://github.com/professor-forward/samplephppsqlapp) is the next step.
 
-## Installation
+## What you need
 
-You will need the following technologies installed.
+- PHP 8.x (8.2 or newer, for PHPUnit 11)
+- [PHPUnit](https://phpunit.de)
 
-* Java / Umple
-* PHP
-* PHPUnit
-* Postgres
-
-A helper `./setup.sh` script is available to get those components working.
-
-### Java / Umple
-
-Some models are generated using [Umple](https://try.umple.org).
-
-This was tested on `Java 17`
+On a Mac with [Homebrew](https://brew.sh):
 
 ```bash
-java --version
+brew install php phpunit
 ```
 
-The output should show something similar to
-
-```
-openjdk 17 2021-09-14
-OpenJDK Runtime Environment Homebrew (build 17+0)
-OpenJDK 64-Bit Server VM Homebrew (build 17+0, mixed mode)
-```
-
-### PHP 7.4+
-
-To run this project, you need to PHP and a command line.
-My environment (Mac OSX) comes with both already, if
-yours does not, please submit a PR showing how you got
-that up and running.
-
-This was tested on `PHP 7.4`
+On Ubuntu or Debian:
 
 ```bash
-php --version
+sudo apt install php-cli phpunit
 ```
 
-The output should show something similar to
-
-```
-PHP 7.4.20 (cli) (built: Jun 11 2021 10:21:37) ( NTS )
-Copyright (c) The PHP Group
-Zend Engine v3.4.0, Copyright (c) Zend Technologies
-    with Zend OPcache v7.4.20, Copyright (c), by Zend Technologies
-```
-
-You will also need [PHPUnit](https://phpunit.de) installed.
+Check:
 
 ```bash
-phpunit --version
+php --version       # PHP 8.something
+phpunit --version   # PHPUnit 11.something (10 works too)
 ```
 
-The output should show something similar to
-
-```
-PHPUnit 9.5.13 by Sebastian Bergmann and contributors.
-```
-
-### Postgres 13+
-
-The application connects to a postgres database.
-You will need to install that locally.
-
-This was tested on `PostgreSQL 13.3`
+## Run it
 
 ```bash
-psql --version
+./bin/server
 ```
 
-The output should show something similar to
+```
+[Wed Dec  9 14:00:00 2026] PHP 8.x Development Server (http://localhost:4000) started
+```
+
+Open [http://localhost:4000](http://localhost:4000). You'll see "Hello World" and a form. Type your name, press Go, and the page says hello to you.
+
+Want another port? `PORT=8080 ./bin/server`.
+
+Two more pages:
+
+- [http://localhost:4000/api.php?name=Ada](http://localhost:4000/api.php?name=Ada) returns `{"message":"Hello Ada"}`. The same greeting, as JSON.
+- [http://localhost:4000/info.php](http://localhost:4000/info.php) shows `phpinfo()`, so you can check which PHP version and extensions the server is really using. Handy for debugging, but never deploy it.
+
+From the command line:
 
 ```bash
-psql (PostgreSQL) 13.3
+curl "http://localhost:4000/api.php?name=Ada"
+curl -d "myName=Ada" http://localhost:4000/
 ```
 
-
-## Seeding The Database
-
-You can seed your database with
+## Run the tests
 
 ```bash
-./bin/db/create
+./bin/test
 ```
 
-The output should look similar to
-
 ```
-DROP DATABASE
-CREATE DATABASE
-CREATE SEQUENCE
-CREATE TABLE
-CREATE TABLE
-INSERT 0 2
-INSERT 0 1
+PHPUnit 11.x by Sebastian Bergmann and contributors.
+
+.....                                                               5 / 5 (100%)
+
+OK (5 tests, 5 assertions)
 ```
 
-You should then be able to access the DB using `psql`.
+The tests live in `tests/models/MessageTest.php`. Break `Message::hello` on purpose and watch them fail. That's how you know they're testing something.
+
+## How it's put together
 
 ```
-psql samplephp
+bin/server                          starts PHP's built-in web server on public/
+bin/test                            runs the tests
+public/index.php                    the homepage: reads the form, picks a view
+public/api.php                      the JSON version
+public/info.php                     phpinfo(), for debugging
+public/_config.php                  autoloading and small view helpers
+app/models/Message.php              the "business logic", all one line of it
+app/views/homepage.html.php         the page body
+app/views/layout/layout.html.php    the HTML around every page
+tests/                              PHPUnit tests and their bootstrap
 ```
 
-And interact with it via SQL.
+Pages in `public/` do the work and set a few values. Views in `app/views/` only print them. The helpers in `_config.php` connect the two:
 
-```
-psql (13.3)
-Type "help" for help.
+- `g("h1")` reads a value the page set
+- `require_view("homepage")` renders `app/views/homepage.html.php`
+- `h($value)` escapes a value before it goes into HTML
 
-samplephp=# \dt
-               List of relations
- Schema |       Name        | Type  |  Owner
---------+-------------------+-------+----------
- public | actions           | table | aforward
- public | schema_migrations | table | aforward
-(2 rows)
-```
+Always print through `h()`. Try typing `<b>Ada</b>` into the form. You'll see the tags as text instead of bold, which means nobody can inject HTML or JavaScript into your page.
 
-
-## Running The Tests
-
-The tests are run using [PHPUnit](https://phpunit.de).
-
-```bash
-phpunit --bootstrap ./tests/bootstrap.php tests/
-```
-
-The output should show something similar to
-
-```
-PHPUnit 9.5.13 by Sebastian Bergmann and contributors.
-
-...                                                                 3 / 3 (100%)
-
-Time: 00:00.001, Memory: 18.00 MB
-
-OK (3 tests, 3 assertions)
-```
-
-## Launching Application
-
-To launch the app, you need `./bin/compile` the code and start the `./bin/server`.
-This is available under
-
-```bash
-./server.sh
-```
-
-![Launch application](/docs/assets/launch_application.png)
-
-You can then visit `http://localhost:4000` to see the application running.
-
-![Visiting the home page](/docs/assets/welcome_page.png)
-
-You can also visit these other pages
-
-* http://localhost:4000/info.php
-* http://localhost:4000/actions.php
-
-The server should output something similar to
-
-```
-$ ./bin/server
-[Tue Feb 15 09:59:19 2022] PHP 7.4.20 Development Server (http://localhost:4000) started
-[Tue Feb 15 09:59:25 2022] [::1]:59849 Accepted
-[Tue Feb 15 09:59:25 2022] [::1]:59850 Accepted
-[Tue Feb 15 09:59:26 2022] [::1]:59849 [200]: GET /
-[Tue Feb 15 09:59:26 2022] [::1]:59849 Closing
-[Tue Feb 15 09:59:26 2022] [::1]:59851 Accepted
-[Tue Feb 15 09:59:36 2022] [::1]:59850 [200]: POST /
-[Tue Feb 15 09:59:36 2022] [::1]:59850 Closing
-```
+andrew

@@ -1,3 +1,4 @@
 <head>
-  <title><?php echo g("head_title"); ?></title>
+  <meta charset="utf-8">
+  <title><?= h(g("head_title")) ?></title>
 </head>

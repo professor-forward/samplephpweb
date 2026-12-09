@@ -1,11 +1,15 @@
 <?php
+
 namespace Samplephp;
 
 class Message
 {
-    public static function hello($name = null)
+    public static function hello(?string $name = null): string
     {
-        $name = $name ?: "World";
+        $name = trim($name ?? "");
+        if ($name === "") {
+            $name = "World";
+        }
         return "Hello {$name}";
     }
 }
