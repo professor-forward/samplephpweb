@@ -5,6 +5,4 @@
   <button>Go</button>
 </form>
 
-<p>
-  Same thing, as JSON: <a href="/api.php?name=<?= urlencode(g("name") ?: "World") ?>">/api.php?name=<?= h(g("name") ?: "World") ?></a>
-</p>
+<p>Next, <a href="/actions.php">a page that reads from Postgres</a>.</p>

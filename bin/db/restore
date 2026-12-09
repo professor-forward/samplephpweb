@@ -1,0 +1,12 @@
+#!/bin/bash
+
+DB=${DB-samplephpweb}
+NAME=${NAME-latest}
+
+# Our DB is small, keep it as SQL
+psql -d postgres -c "DROP DATABASE IF EXISTS $DB"
+psql -d postgres -c "CREATE DATABASE $DB"
+psql -q $DB < ./db/backups/${NAME}.sql > /dev/null
+
+# But, if it gets big, then pipe it into a gzip file
+# gunzip -c ./db/backups/${NAME}.gz | psql $DB
